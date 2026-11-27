@@ -35,6 +35,7 @@ codegraph.json
 docs-AI/
 opencode.json
 scripts-AI/
+ai-repo-structure/
 
 # Local tool artifacts (backups, lockfiles, bytecode)
 *.bak-ensure-mcp-tools-*
