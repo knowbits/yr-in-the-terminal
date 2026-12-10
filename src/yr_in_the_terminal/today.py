@@ -858,7 +858,7 @@ def build_alerts(lat: float, lon: float, config: dict | None = None) -> list[dic
     ttl = common.cache_ttl(config or {}, "alerts_ttl", common.ALERTS_TTL)
     try:
         data = common.fetch_json(ALERTS_URL, {"lat": str(lat), "lon": str(lon), "lang": "en"}, ttl=ttl)
-    except (urllib.error.URLError, ValueError, KeyError):
+    except urllib.error.URLError, ValueError, KeyError:
         return []
     return [f["properties"] for f in data.get("features", [])]
 

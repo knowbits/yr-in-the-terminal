@@ -81,7 +81,7 @@ def fetch_json(url: str, params: dict[str, str], *, ttl: int = 0, cache_dir: Pat
             cached = json.loads(cache_file.read_text())
             if time.time() - cached["fetched_at"] < ttl:
                 return cached["body"]
-        except (OSError, ValueError, KeyError):
+        except OSError, ValueError, KeyError:
             pass
 
     query = urllib.parse.urlencode(params)
@@ -151,7 +151,7 @@ def load_config(path: Path | None = None, *, default_toml: str = "") -> dict:
     try:
         with config_path.open("rb") as f:
             return tomllib.load(f)
-    except (OSError, tomllib.TOMLDecodeError):
+    except OSError, tomllib.TOMLDecodeError:
         return {}
 
 
@@ -274,7 +274,7 @@ def geocode_candidates(
             label = ", ".join(r["display_name"].split(", ")[:2])
             candidates.append((lat, lon, label))
         return candidates
-    except (OSError, ValueError, KeyError, IndexError):
+    except OSError, ValueError, KeyError, IndexError:
         return []
 
 
@@ -297,7 +297,7 @@ def resolve_tz(lat: float, lon: float) -> ZoneInfo:
         name = fetch_json(TZ_URL, {"latitude": str(lat), "longitude": str(lon)}, ttl=TZ_TTL).get("timeZone")
         if name:
             return ZoneInfo(name)
-    except (OSError, ValueError):
+    except OSError, ValueError:
         pass
     return timezone(timedelta(hours=round(lon / 15.0)))
 
@@ -318,7 +318,7 @@ def sunrise_sunset(d: datetime, lat: float, lon: float, tz: ZoneInfo) -> tuple[d
         rise = datetime.fromisoformat(props["sunrise"]["time"]).astimezone(tz)
         set_ = datetime.fromisoformat(props["sunset"]["time"]).astimezone(tz)
         return rise, set_
-    except (OSError, KeyError, ValueError):
+    except OSError, KeyError, ValueError:
         return None
 
 
