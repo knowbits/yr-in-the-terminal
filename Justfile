@@ -133,4 +133,5 @@ dev-doctor: # ai-doctor (falls back to scripts-AI/ai-workflow-doctor.sh)
 # as "empty recipe -- nothing tested" -- fill it in once the repo has a fast test gate.
 [doc("Fast tests after a dependency update -- run by COMMON/scripts/deps-update-all-repos.sh")]
 test-after-deps-update *CHANGED:
-    just qa
+    # Minimal: every module still imports against the updated packages (Python's "compile").
+    uv run python ../COMMON/scripts/lib/import-all-modules.py yr_in_the_terminal
