@@ -39,3 +39,5 @@ ai-repo-structure/
 
 # Local tool artifacts (backups, lockfiles, bytecode)
 *.bak-ensure-mcp-tools-*
+
+# aws-opt-out: standalone public repo; AWS scaffolding stays local
